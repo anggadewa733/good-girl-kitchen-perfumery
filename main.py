@@ -90,6 +90,10 @@ def validate(text: str) -> None:
     assert "patch-test" in lowered and "wait 24 hours" in lowered
     found = [word for word in PERSONA_WORDS if word in lowered]
     assert len(found) >= 2, f"need >=2 persona words, found {found}"
+    # Recipe archetype: near the cap, every format slot filled, and the
+    # gram maths already summed for the reader (4.50 + 25.50 = 30.00).
+    assert len(ENTRY) == 976, f"expected 976 chars, got {len(ENTRY)}"
+    assert "30.00" in ENTRY, "total batch weight missing"
 
 
 def main() -> None:
